@@ -66,7 +66,22 @@
     <h2 class="mxc-h2">Míralo en acción</h2>
     <p class="mxc-lead">Un recorrido rápido por lo que hace MaxCopia.</p>
     <div class="mxc-video">
-      <iframe src="https://www.youtube.com/embed/xXGuxC1tswQ" title="MaxCopia en acción" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <a id="mxc-yt" href="https://www.youtube.com/watch?v=xXGuxC1tswQ" target="_blank" rel="noopener" aria-label="Reproducir el video de MaxCopia" style="position:absolute;inset:0;display:block">
+        <img src="https://i.ytimg.com/vi/xXGuxC1tswQ/hqdefault.jpg" alt="MaxCopia en acción" style="width:100%;height:100%;object-fit:cover;display:block">
+        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;font-size:28px;padding:10px 26px;border-radius:14px">▶</span>
+      </a>
+      <script>
+      document.getElementById('mxc-yt').addEventListener('click',function(e){
+        e.preventDefault();
+        var f=document.createElement('iframe');
+        f.src='https://www.youtube.com/embed/xXGuxC1tswQ?autoplay=1&playsinline=1';
+        f.title='MaxCopia en acción';
+        f.referrerPolicy='strict-origin-when-cross-origin';
+        f.allow='autoplay; encrypted-media; picture-in-picture';
+        f.allowFullscreen=true;
+        this.replaceWith(f);
+      });
+      </script>
     </div>
   </section>
 
